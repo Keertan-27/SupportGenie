@@ -1,0 +1,198 @@
+<!-- Add this to your HTML body -->
+<div id="chatbot-widget">
+  <div id="chat-header">Chat with us</div>
+  <div id="chat-body"></div>
+  <div id="chat-input-area">
+    <input type="text" id="chat-input" placeholder="Type your message..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<!-- Toggle button -->
+<div id="chat-toggle" onclick="toggleChat()">💬</div>
+
+<style>
+  #chatbot-widget {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 300px;
+    max-height: 400px;
+    background: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 12px rgba(0,0,0,0.2);
+    border-radius: 10px;
+    display: none;
+    flex-direction: column;
+    font-family: Arial;
+    z-index: 9999;
+  }
+
+  #chat-header {
+    background-color: #007bff;
+    color: white;
+    padding: 10px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    font-weight: bold;
+  }
+
+  #chat-body {
+    padding: 10px;
+    overflow-y: auto;
+    flex-grow: 1;
+    max-height: 300px;
+  }
+
+  #chat-input-area {
+    display: flex;
+    border-top: 1px solid #ddd;
+  }
+
+  #chat-input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 0 0 0 10px;
+  }
+
+  #chat-input-area button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 0 0 10px 0;
+  }
+
+  #chat-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 10000;
+  }
+
+  .bot, .user {
+    margin: 8px 0;
+  }
+
+  .bot {
+    color: black;
+  }
+
+  .user {
+    text-align: right;
+    color: #007bff;
+  }
+
+  .option-button {
+    margin: 5px 2px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #eee;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  let chatStage = 0;
+  let userData = {};
+
+  function toggleChat() {
+    const chat = document.getElementById('chatbot-widget');
+    chat.style.display = chat.style.display === 'flex' ? 'none' : 'flex';
+    if (chatStage === 0) {
+      addBotMessage("Hi there! What's your name?");
+      chatStage = 1;
+    }
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+    addUserMessage(msg);
+    input.value = '';
+    handleBotFlow(msg);
+  }
+
+  function addUserMessage(msg) {
+    const div = document.createElement('div');
+    div.className = 'user';
+    div.innerText = msg;
+    document.getElementById('chat-body').appendChild(div);
+    scrollChat();
+  }
+
+  function addBotMessage(msg) {
+    const div = document.createElement('div');
+    div.className = 'bot';
+    div.innerText = msg;
+    document.getElementById('chat-body').appendChild(div);
+    scrollChat();
+  }
+
+  function scrollChat() {
+    const body = document.getElementById('chat-body');
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function handleBotFlow(msg) {
+    switch (chatStage) {
+      case 1:
+        userData.name = msg;
+        addBotMessage(`Nice to meet you, ${userData.name}! What's your email?`);
+        chatStage = 2;
+        break;
+      case 2:
+        userData.email = msg;
+        addBotMessage(`Got it. Now please share your phone number.`);
+        chatStage = 3;
+        break;
+      case 3:
+        userData.phone = msg;
+        addBotMessage(`Thanks ${userData.name}! What would you like to know?`);
+        showOptions();
+        chatStage = 4;
+        break;
+    }
+  }
+
+  function showOptions() {
+    const options = ["About Us", "Book Appointment", "Contact Info"];
+    const container = document.getElementById('chat-body');
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option-button';
+      btn.innerText = opt;
+      btn.onclick = () => handleOptionClick(opt);
+      container.appendChild(btn);
+    });
+    scrollChat();
+  }
+
+  function handleOptionClick(option) {
+    addUserMessage(option);
+    switch (option) {
+      case "About Us":
+        addBotMessage("We are a company dedicated to providing the best service. 🚀");
+        break;
+      case "Book Appointment":
+        addBotMessage("You can book an appointment via our website’s booking section. 🗓️");
+        break;
+      case "Contact Info":
+        addBotMessage("Email: support@example.com | Phone: 123-456-7890");
+        break;
+    }
+  }
+</script>

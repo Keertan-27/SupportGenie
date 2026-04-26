@@ -25,34 +25,32 @@ SupportGenie is a simple customer-support chatbot demo built with React and Vite
 
 ```text
 SupportGenie/
-├── index.html              # Standalone HTML prototype snippet
-└── chatbot-app/            # Main React + Vite app
-    ├── index.html
-    ├── package.json
-    ├── public/
-    └── src/
-        ├── app.jsx
-        ├── chatbot.css
-        ├── chatbot.jsx
-        ├── main.jsx
-        └── style.css
+├── README.md
+├── index.html
+├── package.json
+├── public/
+├── src/
+│   ├── App.jsx
+│   ├── components/
+│   │   └── Chatbot/
+│   │       ├── Chatbot.css
+│   │       └── Chatbot.jsx
+│   ├── main.jsx
+│   └── styles/
+│       └── global.css
+└── prototypes/
+  └── vanilla-chatbot.html       # Standalone HTML prototype snippet
 ```
 
 ## Getting Started
 
-### 1. Go to the app directory
-
-```bash
-cd chatbot-app
-```
-
-### 2. Install dependencies
+### 1. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Start development server
+### 2. Start development server
 
 ```bash
 npm run dev
@@ -62,7 +60,7 @@ Vite will print a local URL (usually `http://localhost:5173`). Open it in your b
 
 ## Available Scripts
 
-Run these inside `chatbot-app`:
+Run these from the project root:
 
 - `npm run dev` - Start development server
 - `npm run build` - Build for production
@@ -77,5 +75,5 @@ Run these inside `chatbot-app`:
 
 ## Notes
 
-- The main app is in `chatbot-app`.
-- The root `index.html` is a standalone prototype-style version of the chatbot UI logic.
+- The main app runs directly from the repository root.
+- The prototype HTML version is in `prototypes/vanilla-chatbot.html`.
